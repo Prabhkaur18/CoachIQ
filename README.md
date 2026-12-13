@@ -4,6 +4,31 @@ A crowd-spreading demo for metro platforms. At the gate, a passenger enters a de
 
 **This is a simulation.** Crowd levels are generated, not measured, and the project is not connected to any metro operator. Station names are real, but the line and the timetable are simplified.
 
+**Live demo:** https://coach-iq-one.vercel.app
+
+> The backend runs on a free tier, so the first request after a quiet period can take a few seconds.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/gate-result.png" alt="Gate screen showing the recommended coach, platform marker and the crowd in each coach"></td>
+    <td width="50%"><img src="docs/gate-hindi.png" alt="Gate screen in Hindi"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Gate screen: coach, marker and crowd per coach</sub></td>
+    <td align="center"><sub>The same screen in Hindi (हिंदी)</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/ops.png" alt="Operations view with crowd per coach for the next three trains"></td>
+    <td width="50%"><img src="docs/home.png" alt="CoachIQ home page"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Operations view: next three trains</sub></td>
+    <td align="center"><sub>Home</sub></td>
+  </tr>
+</table>
+
 ## Features
 
 - **Gate screen:** pick a destination and the number of passengers, then get a coach, a platform marker and the next train's arrival time.
@@ -15,6 +40,8 @@ A crowd-spreading demo for metro platforms. At the gate, a passenger enters a de
 1. Each train gets a repeatable simulated crowd. Coaches near the stairs fill first, and rush hours are busier.
 2. For a passenger, CoachIQ scores each coach: current crowd, plus a small penalty for a long walk along the platform and for ending up far from the exit at the destination.
 3. The lowest score wins. The recommendation is saved, so the next passenger sees the effect of the last one.
+
+The effect grows with the number of passengers who follow the recommendations. In a backend test of 120 simulated passengers on one rush-hour train, the gap between the fullest and the emptiest coach fell from 66 to 52 points.
 
 ## Stack
 
