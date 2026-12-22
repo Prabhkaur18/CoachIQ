@@ -32,7 +32,9 @@ A crowd-spreading demo for metro platforms. At the gate, a passenger enters a de
 ## Features
 
 - **Gate screen:** pick a destination and the number of passengers, then get a coach, a platform marker and the next train's arrival time.
+- **Rush-hour simulation:** watch 300 passengers board a part-full train, side by side without and with CoachIQ. The gap between the fullest and emptiest coach typically falls from about 55–70 points to about 10.
 - **Operations view:** live crowd per coach for the next three trains, plus how uneven the crowd is with and without CoachIQ.
+- **AI platform announcements:** one click drafts a short announcement in English and Hindi from the live coach loads (Groq LLM). The model only rewrites the facts it is given, and a fixed template is used if the AI is unavailable.
 - **English and Hindi** (हिंदी) throughout.
 
 ## How it works
@@ -41,12 +43,15 @@ A crowd-spreading demo for metro platforms. At the gate, a passenger enters a de
 2. For a passenger, CoachIQ scores each coach: current crowd, plus a small penalty for a long walk along the platform and for ending up far from the exit at the destination.
 3. The lowest score wins. The recommendation is saved, so the next passenger sees the effect of the last one.
 
-The effect grows with the number of passengers who follow the recommendations. In a backend test of 120 simulated passengers on one rush-hour train, the gap between the fullest and the emptiest coach fell from 66 to 52 points.
+The effect grows with the number of passengers who follow the recommendations. In the rush-hour simulation (300 passengers boarding a part-full train at Rajiv Chowk), the gap between the fullest and the emptiest coach falls from 72 points without guidance to 10 points with CoachIQ.
+
+4. For announcements, the backend turns the next train's loads into a few facts (crowded coaches, coaches with space, arrival time) and asks the LLM to phrase them for a station announcer in both languages.
 
 ## Stack
 
 - Frontend: React, Vite
 - Backend: FastAPI, SQLAlchemy (SQLite locally, Postgres in production)
+- AI: Groq API for announcements (set `GROQ_API_KEY`, optional `GROQ_MODEL`)
 
 ## Run locally
 

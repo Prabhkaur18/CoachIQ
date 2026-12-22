@@ -129,3 +129,48 @@ def choose_coach(loads: list, gate: int, exit_: int, passengers: int) -> int:
         return c["load_pct"] + extra + 4 * abs(c["coach"] - gate) + 2 * abs(c["coach"] - exit_)
 
     return min(loads, key=score)["coach"]
+
+
+# ---- rush-hour simulation ----------------------------------------------------
+# Runs entirely in memory, so it never touches the live assignment data.
+
+def simulate_rush(station_id: str, passengers: int, seed: int, frames: int = 30) -> dict:
+    """A train arrives part-full and `passengers` people board it.
+    Without CoachIQ they mostly board the coaches nearest the stairs.
+    With CoachIQ each one gets the coach that choose_coach() recommends.
+    Returns the coach loads at regular steps for both, so the frontend can animate them."""
+    import random
+
+    rng = random.Random(seed)
+    train_id = f"sim:{station_id}:{seed}"
+    gate = gate_coach(station_id)
+    start = [base_fraction(train_id, c, True, 9) * 0.6 * CAPACITY for c in range(1, COACHES + 1)]
+    without, guided = start[:], start[:]
+    # People without guidance board near the stairs: weight falls off with distance from the gate coach.
+    weights = [STAIR_BIAS[c - 1] ** 2 / (1 + abs(c - gate)) for c in range(1, COACHES + 1)]
+    dests = [s for s in IDS if s != station_id]
+    every = max(1, passengers // frames)
+
+    def pct(loads):
+        return [round(x / CAPACITY * 100) for x in loads]
+
+    out = [{"boarded": 0, "without": pct(without), "with": pct(guided)}]
+    for i in range(1, passengers + 1):
+        without[rng.choices(range(COACHES), weights=weights)[0]] += 1
+        dest = rng.choice(dests)
+        loads = [{"coach": c + 1, "load_pct": guided[c] / CAPACITY * 100} for c in range(COACHES)]
+        guided[choose_coach(loads, gate, exit_coach(dest), 1) - 1] += 1
+        if i % every == 0 or i == passengers:
+            out.append({"boarded": i, "without": pct(without), "with": pct(guided)})
+
+    last = out[-1]
+    return {
+        "station": station_id,
+        "gate_coach": gate,
+        "passengers": passengers,
+        "frames": out,
+        "spread_without": max(last["without"]) - min(last["without"]),
+        "spread_with": max(last["with"]) - min(last["with"]),
+        "fullest_without": max(last["without"]),
+        "fullest_with": max(last["with"]),
+    }

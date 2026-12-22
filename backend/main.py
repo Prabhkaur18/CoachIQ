@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 
 load_dotenv()
 
+import announce  # noqa: E402
 import sim  # noqa: E402
 from db import Base, SessionLocal, engine, get_db  # noqa: E402
 from models import Assignment  # noqa: E402
@@ -111,3 +112,34 @@ def assign(body: AssignIn, db: Session = Depends(get_db)):
         },
         "note": NOTE,
     }
+
+
+@app.get("/api/simulate")
+def simulate(
+    station: str = "rajiv-chowk",
+    passengers: int = Query(default=300, ge=30, le=1000),
+    seed: int = Query(default=1, ge=0, le=1_000_000),
+):
+    if station not in sim.IDS:
+        raise HTTPException(status_code=404, detail="Unknown station")
+    return {**sim.simulate_rush(station, passengers, seed), "note": NOTE}
+
+
+class AnnounceIn(BaseModel):
+    station: str
+    direction: str = Field(default="down", pattern="^(up|down)$")
+    rush: bool = True
+
+
+@app.post("/api/announce")
+def make_announcement(body: AnnounceIn, db: Session = Depends(get_db)):
+    if body.station not in sim.IDS:
+        raise HTTPException(status_code=404, detail="Unknown station")
+    if not sim.valid_direction(body.station, body.direction):
+        raise HTTPException(status_code=422, detail="No trains run in that direction from this station")
+    hour = sim.now_ist().hour
+    first = next(t for t in sim.next_trains(body.station, body.direction) if t["eta_seconds"] >= sim.MIN_ETA)
+    train = {**first, "coaches": sim.coach_loads(db, first["train_id"], body.rush, hour)}
+    end = next(s for s in sim.STATIONS if s["id"] == sim.toward(body.direction))
+    facts = announce.facts_for(train, end["en"], end["hi"])
+    return {**announce.draft(facts), "facts": facts, "note": NOTE}

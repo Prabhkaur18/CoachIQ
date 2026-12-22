@@ -11,6 +11,14 @@ export default function Ops() {
   const [rush, setRush] = useState(true);
   const [data, setData] = useState(null);
   const [err, setErr] = useState("");
+  const [ann, setAnn] = useState(null);
+  const [annBusy, setAnnBusy] = useState(false);
+  async function draft() {
+    setAnnBusy(true);
+    try { setAnn(await api("/api/announce", { method: "POST", body: { station, direction, rush } })); }
+    catch (e) { setErr(e.message); }
+    finally { setAnnBusy(false); }
+  }
 
   useEffect(() => { api("/api/stations").then(setStations).catch((e) => setErr(e.message)); }, []);
   const idx = stations.findIndex((s) => s.id === station);
@@ -24,6 +32,7 @@ export default function Ops() {
 
   useEffect(() => {
     if (!stations.length) return;
+    setAnn(null);
     let live = true;
     const load = () =>
       api(`/api/trains?station=${station}&direction=${direction}&rush=${rush}`)
@@ -55,6 +64,19 @@ export default function Ops() {
       <p className="mut">{t("refresh")}</p>
       {err && <p className="err" role="alert">{err}</p>}
       {!data && !err && <p className="mut">{t("loading")}</p>}
+      <section className="card announce">
+        <div className="row between">
+          <h2>{t("announceTitle")}</h2>
+          <button className="btn" onClick={draft} disabled={annBusy}>{annBusy ? t("announcing") : t("announceBtn")}</button>
+        </div>
+        {ann && (
+          <>
+            <blockquote lang="en">{ann.en}</blockquote>
+            <blockquote lang="hi">{ann.hi}</blockquote>
+            <p className="mut small">{ann.source === "ai" ? t("announceAi") : t("announceTpl")}</p>
+          </>
+        )}
+      </section>
       {data && data.trains.map((tr) => (
         <section key={tr.train_id} className="card">
           <p><b>{tr.eta_seconds >= 60 ? t("inMin", { m: Math.floor(tr.eta_seconds / 60) }) : t("inSec", { s: tr.eta_seconds })}</b></p>
