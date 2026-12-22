@@ -104,6 +104,8 @@ def assign(body: AssignIn, db: Session = Depends(get_db)):
         "marker": coach,
         "train": train,
         "toward": sim.toward(direction),
+        "direction": direction,
+        "stops": abs(sim.station_index(body.destination) - sim.station_index(body.origin)),
         "coaches": after,
         "reason": {
             "chosen_pct": chosen_before,

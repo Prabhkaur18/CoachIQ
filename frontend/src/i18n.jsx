@@ -20,6 +20,14 @@ const DICT = {
     opsTitle: "Operations view", station: "Station", direction: "Direction", towards: "Towards {s}",
     imbalance: "Imbalance without CoachIQ: {a} points. With CoachIQ: {b} points.",
     sent: "+{n} sent", loading: "Loading…", refresh: "Updates every 5 seconds", language: "Language",
+    namaste: "Namaste", welcomeSub: "Welcome to the metro", tapCard: "Tap card here", tapSub: "Simulated card reader",
+    sampleCard: "Smart card ···· 4821", balance: "Balance: ₹148.50", sampleTag: "Sample card, demo only", assigned: "Assigned",
+    coachLbl: "Coach", yourAssign: "Your assignment", coachLoad: "Coach load", upcoming: "Upcoming trains",
+    legYours: "Yours", legFree: "Seats free", legStanding: "Standing", legFull: "Full",
+    towards: "Towards {s}", stopsN: "{n} stops", yourTrain: "Your train", seatsFree: "Seats free", filling: "Filling fast",
+    arriving: "Arriving in {t}", mins: "{m}m {s}s", secs: "{s}s", inMinShort: "In {m} min",
+    lineDown: "Yellow Line · Southbound", lineUp: "Yellow Line · Northbound",
+
     you: "You", nav_sim: "Rush hour",
     heroKicker: "Live at Rajiv Chowk (simulated)",
     simTitle: "Watch a rush hour",
@@ -53,6 +61,14 @@ const DICT = {
     opsTitle: "संचालन दृश्य", station: "स्टेशन", direction: "दिशा", towards: "{s} की ओर",
     imbalance: "कोचआईक्यू के बिना असंतुलन: {a} अंक। कोचआईक्यू के साथ: {b} अंक।",
     sent: "+{n} भेजे गए", loading: "लोड हो रहा है…", refresh: "हर 5 सेकंड में अपडेट", language: "भाषा",
+    namaste: "नमस्ते", welcomeSub: "मेट्रो में आपका स्वागत है", tapCard: "कार्ड यहाँ टैप करें", tapSub: "सिम्युलेटेड कार्ड रीडर",
+    sampleCard: "स्मार्ट कार्ड ···· 4821", balance: "शेष राशि: ₹148.50", sampleTag: "नमूना कार्ड, केवल डेमो", assigned: "आवंटित",
+    coachLbl: "डिब्बा", yourAssign: "आपका आवंटन", coachLoad: "डिब्बों की स्थिति", upcoming: "आगामी ट्रेनें",
+    legYours: "आपका", legFree: "सीट खाली", legStanding: "खड़े", legFull: "भरा",
+    towards: "{s} की ओर", stopsN: "{n} स्टेशन", yourTrain: "आपकी ट्रेन", seatsFree: "सीट खाली", filling: "तेज़ी से भर रही है",
+    arriving: "{t} में आएगी", mins: "{m} मिनट {s} सेकंड", secs: "{s} सेकंड", inMinShort: "{m} मिनट में",
+    lineDown: "पीली लाइन · दक्षिण की ओर", lineUp: "पीली लाइन · उत्तर की ओर",
+
     you: "आप", nav_sim: "भीड़ का समय",
     heroKicker: "राजीव चौक से लाइव (सिम्युलेटेड)",
     simTitle: "भीड़ का समय देखें",
@@ -81,6 +97,7 @@ export function LangProvider({ children }) {
     for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, String(v));
     return s;
   };
+  const num = (n) => String(n);
   const name = (st) => (st ? (lang === "hi" ? st.hi : st.en) : "");
-  return <Ctx.Provider value={{ lang, setLang, t, name }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ lang, setLang, t, name, num }}>{children}</Ctx.Provider>;
 }

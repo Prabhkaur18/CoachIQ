@@ -10,7 +10,13 @@ export default function App() {
   return (
     <div className="app">
       <header className="head">
-        <NavLink to="/" className="brand" end>Coach<span>IQ</span></NavLink>
+        <NavLink to="/" className="brand" end>
+          <svg className="brand-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#470A38" />
+            <g fill="#F1F2F0"><rect x="6" y="22" width="9" height="20" rx="2" /><rect x="18" y="22" width="9" height="20" rx="2" /><rect x="30" y="22" width="9" height="20" rx="2" /><rect x="42" y="22" width="9" height="20" rx="2" /><rect x="54" y="22" width="5" height="20" rx="2" /></g>
+          </svg>
+          <span>Coach<span>IQ</span></span>
+        </NavLink>
         <nav aria-label="Main">
           <NavLink to="/" end>{t("home")}</NavLink>
           <NavLink to="/gate">{t("gate")}</NavLink>
