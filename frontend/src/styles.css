@@ -4,10 +4,10 @@
   --night: #470a38;
   --line-colour: #ffcb05;
   --sky: #ffffff;
-  --panel: #f1f2f0;
+  --panel: #f6edf2;
   --amber: #470a38;
   --yellow: #470a38;
-  --platform: #ffffff;
+  --platform: #f6edf2;
   --paper: #ffffff;
   --ink: #2a0a22;
   --mut: #6a4a62;
@@ -220,3 +220,49 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .sq.free { background: var(--low); }
 .sq.standing { background: var(--med); }
 .sq.full { background: var(--high); }
+
+/* metro card, coach block, arriving train */
+.metrocard { position: relative; overflow: hidden; display: flex; align-items: center; gap: 16px; margin: 14px 16px 0; padding: 16px 18px; border-radius: 12px; color: #fff; background: linear-gradient(135deg, var(--night), #7a1f63 70%, #a23c86); }
+.metrocard::after { content: ""; position: absolute; right: -30px; top: -50px; width: 170px; height: 170px; border-radius: 50%; background: #ffffff14; pointer-events: none; }
+.mc-chip { width: 40px; height: 30px; flex: none; border-radius: 5px; background: linear-gradient(135deg, #e9c46a, #b8892b); }
+.mc-label { font-size: 12px; opacity: 0.8; letter-spacing: 0.04em; }
+.mc-num { font-size: 20px; font-weight: 500; letter-spacing: 0.1em; }
+.mc-bal { font-size: 13px; opacity: 0.85; }
+.mc-assigned { position: relative; z-index: 1; background: #fff; color: var(--night); border-radius: 8px; padding: 6px 14px; display: flex; flex-direction: column; align-items: center; }
+.mc-assigned span { font-size: 11px; }
+.mc-assigned b { font-size: 24px; font-weight: 700; }
+.coachblock { margin: 0 16px; display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.cb-left { background: var(--night); color: #fff; padding: 14px 26px; display: flex; flex-direction: column; justify-content: center; }
+.cb-lbl { font-size: 13px; opacity: 0.8; }
+.cb-num { font-size: 60px; font-weight: 600; line-height: 1; }
+.cb-right { flex: 1; background: var(--panel); padding: 16px 18px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.cb-sub { font-size: 18px; font-weight: 600; }
+.gate-train { overflow: hidden; }
+.train-in { animation: train-arrive 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes train-arrive { from { transform: translateX(-110%); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) { .train-in { animation: none; } }
+
+/* plum gradient: header, live board, simulation box */
+:root { --plum-grad: linear-gradient(135deg, #470a38 0%, #7a1f63 70%, #a23c86 100%); }
+.head { background: var(--plum-grad); color: #fff; border-bottom: 0; }
+.head .brand, .head .brand span { color: #fff; }
+.head .brand-icon { outline: 1.5px solid #ffffff66; border-radius: 9px; }
+.head nav a:not(.brand) { color: #ffffffcc; }
+.head nav a.active:not(.brand) { color: #fff; border-bottom-color: #fff; }
+.head .lang button { border-color: #ffffff66; color: #fff; }
+.head .lang button[aria-pressed="true"] { background: #fff; border-color: #fff; color: var(--night); }
+.pids { background: var(--plum-grad); border: 0; color: #fff; }
+.pids-top { color: #ffffffb3; }
+.pids-line { color: #fff; }
+.teaser { background: var(--plum-grad); border: 0; color: #fff; }
+.teaser .btn.outline { border-color: #fff; color: #fff; }
+
+/* tricolour frame around the logo, all four sides */
+.head .brand-icon { outline: 0; }
+.logo-frame { display: inline-flex; padding: 1.5px; border-radius: 8.5px; flex: none; background:
+  linear-gradient(to right, #ff9933 0 33.33%, #ffffff 33.33% 66.66%, #138808 66.66%) top / 100% 1.5px no-repeat,
+  linear-gradient(to right, #ff9933 0 33.33%, #ffffff 33.33% 66.66%, #138808 66.66%) bottom / 100% 1.5px no-repeat,
+  linear-gradient(to bottom, #ff9933 0 33.33%, #ffffff 33.33% 66.66%, #138808 66.66%) left / 1.5px 100% no-repeat,
+  linear-gradient(to bottom, #ff9933 0 33.33%, #ffffff 33.33% 66.66%, #138808 66.66%) right / 1.5px 100% no-repeat; }
+.logo-frame .brand-icon { display: block; border-radius: 7px; }
+.btn.grad { background: var(--plum-grad); border-color: transparent; }

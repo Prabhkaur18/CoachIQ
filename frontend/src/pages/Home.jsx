@@ -30,7 +30,7 @@ export default function Home() {
           <h1>{t("heroTitle")}</h1>
           <p className="lead">{t("heroText")}</p>
           <div className="row">
-            <Link className="btn" to="/gate">{t("tryGate")}</Link>
+            <Link className="btn grad" to="/gate">{t("tryGate")}</Link>
             <Link className="btn ghost" to="/simulate">{t("seeSim")}</Link>
           </div>
         </div>

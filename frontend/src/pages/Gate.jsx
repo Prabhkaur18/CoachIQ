@@ -130,27 +130,32 @@ export default function Gate() {
                 <span><b>{name(byId[dest])}</b></span>
               </div>
 
-              <div className="cardstrip">
-                <span className="card-icon"><CardIcon /></span>
+              <div className="metrocard">
+                <span className="mc-chip" aria-hidden="true" />
                 <div className="grow">
-                  <p className="card-name">{t("sampleCard")}</p>
-                  <p className="card-bal">{t("balance")} <span className="mut small">· {t("sampleTag")}</span></p>
+                  <p className="mc-label">{t("cardLabel")}</p>
+                  <p className="mc-num">•••• 4821</p>
+                  <p className="mc-bal">{t("balance")}</p>
                 </div>
-                <div className="assigned"><span>{t("assigned")}</span><b>C{res.coach}</b></div>
+                <div className="mc-assigned"><span>{t("assigned")}</span><b>C{res.coach}</b></div>
               </div>
 
               <p className="sec">{t("yourAssign")}</p>
-              <div className="coachcard">
-                <p className="cc-lbl">{t("coachLbl")}</p>
-                <p className="cc-num">C{res.coach}</p>
-                <p className="cc-sub">{t("standAt", { n: res.marker })}</p>
-                {res.reason.busiest_coach !== res.coach && (
-                  <p className="mut small">{t("why", { a: res.coach, x: res.reason.chosen_pct, b: res.reason.busiest_coach, y: res.reason.busiest_pct })}</p>
-                )}
+              <div className="coachblock">
+                <div className="cb-left">
+                  <p className="cb-lbl">{t("coachLbl")}</p>
+                  <p className="cb-num">C{res.coach}</p>
+                </div>
+                <div className="cb-right">
+                  <p className="cb-sub">{t("standAt", { n: res.marker })}</p>
+                  {res.reason.busiest_coach !== res.coach && (
+                    <p className="mut small">{t("why", { a: res.coach, x: res.reason.chosen_pct, b: res.reason.busiest_coach, y: res.reason.busiest_pct })}</p>
+                  )}
+                </div>
               </div>
 
               <p className="sec">{t("coachLoad")}</p>
-              <div className="gate-train"><CoachStrip coaches={res.coaches} chosen={res.coach} /></div>
+              <div className="gate-train"><div className="train-in" key={res.train.train_id + res.coach}><CoachStrip coaches={res.coaches} chosen={res.coach} /></div></div>
               <div className="legend">
                 <span><i className="sq yours" />{t("legYours")}</span>
                 <span><i className="sq free" />{t("legFree")}</span>
