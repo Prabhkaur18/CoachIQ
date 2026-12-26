@@ -76,7 +76,7 @@ export default function Gate() {
   return (
     <div className="page">
       <div className="gate-frame">
-        <div className="gate-screen">
+        <div className={`gate-screen ${step === "welcome" ? "is-welcome" : ""}`}>
           <div className="gate-top">
             <div>
               <p className="gate-station">{name(here)}</p>
@@ -90,15 +90,36 @@ export default function Gate() {
               <p className="namaste">{t("namaste")}</p>
               <p className="namaste-sub">{t("welcomeSub")}</p>
               <button className="tap" onClick={() => setStep("dest")}>
-                <CardIcon className="tap-icon" />
+                <span className="tap-ring" aria-hidden="true" />
+                <span className="tap-ring r2" aria-hidden="true" />
+                <span className="mini-card" aria-hidden="true">
+                  <i className="mc-chip" /><b>METRO</b><em>•••• 4821</em>
+                </span>
                 <span className="tap-en">{t("tapCard")}</span>
                 <span className="tap-sub">{t("tapSub")}</span>
               </button>
               <label className="field inline small-field">{t("gateAt")}
-                <select value={origin} onChange={(e) => setOrigin(e.target.value)}>
+                <select className="pill-select" value={origin} onChange={(e) => setOrigin(e.target.value)}>
                   {stations.map((s) => <option key={s.id} value={s.id}>{name(s)}</option>)}
                 </select>
               </label>
+              {stations.length > 0 && (() => {
+                const i = Math.max(0, stations.findIndex((s) => s.id === origin));
+                const start = Math.min(Math.max(0, i - 2), Math.max(0, stations.length - 5));
+                const win = stations.slice(start, start + 5);
+                return (
+                  <div className="route-strip" aria-hidden="true">
+                    <div className="rs-line" />
+                    <div className="rs-stops">
+                      {win.map((s) => (
+                        <div key={s.id} className={`rs-stop ${s.id === origin ? "here" : ""}`}>
+                          <span className="rs-dot" /><span className="rs-name">{name(s)}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
             </div>
           )}
 
