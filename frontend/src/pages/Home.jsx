@@ -31,7 +31,6 @@ export default function Home() {
           <p className="lead">{t("heroText")}</p>
           <div className="row">
             <Link className="btn grad" to="/gate">{t("tryGate")}</Link>
-            <Link className="btn ghost" to="/simulate">{t("seeSim")}</Link>
           </div>
         </div>
         <div className="pids" aria-label={t("heroKicker")}>
